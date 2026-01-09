@@ -1,0 +1,20 @@
+# Terraform
+terraform init 
+terraform plan
+terraform apply
+terraform destroy
+
+
+export labsuser.pem ที่ Learner Lab
+
+== SSH เข้า Bastion Host
+ssh -i "<PATH>" ec2-user@13.219.244.95
+== Copy labsuser.pem ไปยัง Bastion Host
+scp -i "<PATH>" "<PATH>" ec2-user@<Public IP Address ของ Bastion Host>:/home/ec2-user/
+chmod 400 vockey.pem
+== SSH เข้าไปยัง Private EC2 Instance ผ่าน Bastion Host
+ssh -i vockey.pem ec2-user@<Public IP Address ของ APP Host>
+
+
+== Connect to RDS from Private EC2 Instance
+mysql -h <RDS> -u admin -p
